@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>⏳ الرجاء الانتظار</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding-top: 20px;
+    }
+
+    .box {
+      background: #fff;
+      width: 95%;
+      max-width: 360px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(0,0,0,.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .ad {
+      margin: 12px 0;
+      min-height: 90px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .count {
+      font-size: 18px;
+      color: #d32f2f;
+      margin: 10px 0;
+      font-weight: bold;
+      z-index: 2;
+      position: relative;
+    }
+
+    button {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      background: #0095f6;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* الإعلان الصغير الثابت أعلى أو أسفل الصفحة */
+    .small-ad {
+      width: 100%;
+      max-width: 360px;
+      height: 50px;
+      text-align: center;
+      margin: 10px 0;
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    .notice {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الإعلان الصغير يظهر طوال الوقت -->
+  <div class="small-ad">
+    <script src="https://pl28557264.effectivegatecpm.com/66/c7/7d/66c77d7ac95f5328a050e5b7c4929460.js"></script>
+  </div>
+
+  <div class="box">
+    <h3>⏳ الرجاء الانتظار</h3>
+    <p class="notice">بعد انتهاء العدّ، سيتم تحويلك تلقائيًا إلى الموقع</p>
+
+    <!-- الإعلان الرئيسي -->
+    <div class="ad" id="ad1">
+      <script>
+        atOptions = {
+          'key' : '8ec23ca56ae1da80ccf9e8eccb586647',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script src="https://www.highperformanceformat.com/8ec23ca56ae1da80ccf9e8eccb586647/invoke.js"></script>
+    </div>
+
+    <!-- الإعلان الاحتياطي -->
+    <div class="ad" id="ad2" style="display:none;">
+      <script src="https://pl28557264.effectivegatecpm.com/66/c7/7d/66c77d7ac95f5328a050e5b7c4929460.js"></script>
+    </div>
+
+    <div class="count">
+      سيتم التحويل خلال <span id="sec">10</span> ثوانٍ
+    </div>
+
+    <button id="skipBtn" onclick="go()">تخطي الآن</button>
+  </div>
+
+  <script>
+    let sec = 10;
+    const secEl = document.getElementById("sec");
+    const skipBtn = document.getElementById("skipBtn");
+
+    const ad1 = document.getElementById("ad1");
+    const ad2 = document.getElementById("ad2");
+
+    // التحقق من تحميل الإعلان الرئيسي بعد ثانيتين
+    setTimeout(() => {
+      if (!ad1.innerHTML || ad1.innerHTML.trim() === "") {
+        // الإعلان لم يظهر → نعرض الإعلان الاحتياطي
+        ad1.style.display = "none";
+        ad2.style.display = "block";
+      }
+    }, 2000);
+
+    // إذا لم يظهر الإعلان الرئيسي خلال 6 ثوانٍ → نعيد التأكد ونعرض الإعلان الاحتياطي
+    setTimeout(() => {
+      if (!ad1.innerHTML || ad1.innerHTML.trim() === "") {
+        ad1.style.display = "none";
+        ad2.style.display = "block";
+      }
+    }, 6000);
+
+    // العد التنازلي
+    const timer = setInterval(() => {
+      sec--;
+      secEl.innerText = sec;
+
+      if (sec <= 0) {
+        clearInterval(timer);
+        skipBtn.style.display = "inline-block"; // يظهر زر التخطي بعد انتهاء العد
+      }
+    }, 1000);
+
+    function go() {
+      window.location.href = "https://zefoy.com";
+    }
+  </script>
+
+</body>
+</html>
